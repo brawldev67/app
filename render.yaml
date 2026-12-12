@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bsinfo-live-viewer
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /viewer-health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: UPSTREAM
+        value: https://api.bsinfox.com

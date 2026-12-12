@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="theme-color" content="#090d16">
+  <meta name="application-name" content="BrawlDev">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="BrawlDev">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="./icons/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="./icons/apple-touch-icon-152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="./icons/apple-touch-icon-167.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="BrawlDev Battle Card Studio — VSイントロとバトルカードの編集・プレビュー">
+  <title>Battle Card Studio | BrawlDev</title>
+  <link rel="stylesheet" href="./battle-card-studio.css">
+  <script src="./static-config.js"></script>
+  <script src="./asset-importmap.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./live.html" aria-label="BrawlDevへ戻る">
+      <img class="brand-mark" src="./icons/brand-64.png" alt="" width="38" height="38">
+      <span class="brand-copy"><strong>BrawlDev</strong><small>BATTLE CARD STUDIO</small></span>
+    </a>
+    <nav class="topnav" aria-label="メインナビゲーション">
+      <a id="backToViewer" href="./live.html">Live Viewer</a>
+      <a class="current" href="./battle-card-studio.html" aria-current="page">Battle Card Studio</a>
+      <a href="./asset-store.html">Asset Library</a>
+    </nav>
+    <div class="top-actions">
+      <button class="top-action" id="importConfig" type="button">設定を読み込む</button>
+      <button class="top-action export-config" id="exportConfig" type="button">設定を書き出す</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="page-intro">
+      <div>
+        <div class="eyebrow"><span></span> CREATIVE WORKSPACE / 02</div>
+        <h1>Battle Card Studio</h1>
+        <p>プレイヤーカードの構成を編集し、VSイントロと単体カードのアニメーションを確認できます。</p>
+      </div>
+      <div class="intro-badge"><span class="intro-badge-dot"></span><span>LOCAL WORKSPACE</span><strong>自動保存</strong></div>
+    </section>
+
+    <div class="layout">
+      <section class="left">
+        <section class="preview-panel">
+          <div class="preview-head">
+            <div><span class="section-kicker">LIVE PREVIEW</span><strong id="previewTitle">VS INTRO PREVIEW</strong></div>
+            <span class="state" id="assetState">ゲームアセットを読み込み中</span>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage" id="stage">
+              <div class="loading" id="loading"><div class="loading-spinner"></div><strong>バトルカードを準備中</strong><small>ゲーム演出アセットを読み込んでいます。</small></div>
+            </div>
+          </div>
+          <div class="transport-bar">
+            <button class="primary play-button" id="play" type="button">再生</button>
+            <button class="transport-button" id="restart" type="button">最初から</button>
+            <input id="timeline" type="range" min="0" max="9.2" step="0.01" value="0" aria-label="再生位置">
+            <output id="time">0.00 / 9.20s</output>
+            <label class="speed-control">速度<select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+          </div>
+
+          <div class="preview-options">
+            <div class="option-block">
+              <span class="option-label">PREVIEW SETTINGS</span>
+              <div class="option-fields">
+                <div class="field"><label for="previewMode">表示モード</label><select id="previewMode"><option value="intro">VSイントロ（6人）</option><option value="single">単体バトルカード</option></select></div>
+                <label class="sound-toggle"><input id="soundEnabled" type="checkbox" checked><span class="toggle-ui"></span><span><b>効果音</b><small>音声を有効にする</small></span></label>
+              </div>
+            </div>
+            <div class="option-block background-options">
+              <span class="option-label">BACKGROUND</span>
+              <div class="option-fields">
+                <div class="field"><label for="previewBg">プレビュー背景</label><select id="previewBg"><option value="#101a32">ミッドナイトブルー</option><option value="#000000">ブラック</option><option value="#ffffff">ホワイト</option><option value="#00ff00">グリーンバック</option><option value="transparent">透明</option><option value="custom">カスタムカラー</option></select><small id="previewBgLabel" class="field-note" aria-live="polite">#101A32</small></div>
+                <div class="field color-field"><label for="previewBgCustom">カスタムカラー</label><input id="previewBgCustom" type="color" value="#101a32"></div>
+              </div>
+            </div>
+            <div class="statusline" id="audioStatus" aria-live="polite">再生ボタンを押すと音声を有効化します。</div>
+          </div>
+
+          <div class="export-section">
+            <div class="export-heading"><div><span class="section-kicker">EXPORT</span><strong>アニメーションを書き出す</strong></div><span class="export-detail">HTML / SVG / WEBM</span></div>
+            <div class="export-controls">
+              <div class="field"><label for="exportFormat">ファイル形式</label><select id="exportFormat"><option value="html">HTML（単体ファイル）</option><option value="svg">アニメーションSVG</option><option value="webm">動画（WebM）</option></select></div>
+              <div class="field"><label for="exportBg">書き出し背景</label><select id="exportBg"><option value="transparent">透過</option><option value="#00ff00">グリーンバック</option><option value="#000000">ブラック</option><option value="#ffffff">ホワイト</option><option value="custom">任意の色</option></select></div>
+              <div class="field color-field"><label for="customBg">カスタムカラー</label><input id="customBg" type="color" value="#00ff00"></div>
+              <button id="exportAnimation" class="primary export-button" type="button">書き出す</button>
+            </div>
+            <div class="statusline export-status" id="exportStatus" aria-live="polite">透過形式はHTML／SVG、動画はブラウザ対応に応じてWebMで出力します。</div>
+          </div>
+        </section>
+
+        <section class="roster-section">
+          <div class="roster-heading"><div><span class="section-kicker">LINEUP</span><h2>プレイヤーカード</h2></div><span>BLUE 01–03 <i></i> RED 01–03</span></div>
+          <div class="roster" id="roster" aria-label="プレイヤーカード選択"></div>
+          <p class="roster-note">カードを選択して右側の設定を編集します。変更内容はこのブラウザに自動保存されます。</p>
+        </section>
+      </section>
+
+      <aside class="right">
+        <section class="editor-panel">
+          <div class="editor-head">
+            <div><span class="section-kicker">CARD CONFIGURATION</span><h2>カード設定</h2></div>
+            <span class="selected-team" id="teamBadge">BLUE TEAM</span>
+          </div>
+          <div class="form">
+            <div class="field"><label for="playerName">プレイヤー名</label><input id="playerName" maxlength="20" value="Player 1" placeholder="PLAYER NAME"></div>
+            <div class="section-label"><span>01</span> CHARACTER</div>
+            <div class="two">
+              <div class="field"><label for="brawlerId">キャラクター ID</label><input id="brawlerId" inputmode="numeric" placeholder="16000000"><small>使用キャラクターのID</small></div>
+              <div class="field"><label for="skinId">スキン ID</label><input id="skinId" inputmode="numeric" placeholder="16000000"><small>スキン参照ID</small></div>
+            </div>
+            <div class="section-label"><span>02</span> PROFILE ICONS</div>
+            <div class="two">
+              <div class="field"><label for="icon1">プロフィールアイコン 1</label><input id="icon1" inputmode="numeric" placeholder="28000000"><small>アイコン参照ID</small></div>
+              <div class="field"><label for="icon2">プロフィールアイコン 2</label><input id="icon2" inputmode="numeric" placeholder="28000001"><small>2つ目のアイコン（任意）</small></div>
+            </div>
+            <div class="field"><label for="pinId">ピンズ ID</label><input id="pinId" inputmode="numeric" placeholder="52000000"><small>ピンズ／エモート参照ID</small></div>
+            <div class="section-label"><span>03</span> TITLE & FRAME</div>
+            <div class="field"><label for="titleId">称号 ID</label><input id="titleId" list="titleOptions" inputmode="numeric" placeholder="76000000"><datalist id="titleOptions"></datalist><small>候補リストまたはIDを直接入力</small></div>
+            <div class="field"><label for="frameId">バトルカードフレーム ID</label><input id="frameId" list="frameOptions" inputmode="numeric" placeholder="85000000"><datalist id="frameOptions"></datalist><small>ランク／名声／プレステージ等のフレーム</small></div>
+            <div class="two">
+              <div class="field"><label for="frameLevel">フレームレベル</label><input id="frameLevel" type="number" min="-1" max="30" step="1" value="0"></div>
+              <div class="field"><label for="emblemNumber">エンブレム数値</label><input id="emblemNumber" type="number" min="0" max="9999" step="1" value="0"></div>
+            </div>
+            <div class="field"><label for="famePoints">名声ポイント</label><input id="famePoints" type="number" min="0" max="1000000" step="1" value="0"></div>
+            <div class="form-actions"><button class="subtle" id="apply" type="button">変更を反映</button><button class="danger" id="resetCard" type="button">カードをリセット</button></div>
+            <div class="statusline" id="editStatus" aria-live="polite">変更はこのブラウザに自動保存されます。</div>
+          </div>
+        </section>
+        <div class="editor-footnote"><span class="footnote-mark"></span><p>カード演出は BattleIntroUI とゲームアセットを使用して描画します。プロフィール画像やピンズは参照IDから素材サーバー経由で読み込みます。</p></div>
+      </aside>
+    </div>
+    <footer class="page-footer"><span>BRAWLDEV / BATTLE CARD STUDIO</span><span>CONFIGURATION IS SAVED IN THIS BROWSER</span></footer>
+  </main>
+
+  <dialog id="configDialog"><div class="dialog-head"><div><span class="section-kicker">CONFIGURATION</span><h3>カード設定 JSON</h3></div><button id="closeDialog" class="dialog-close" type="button" aria-label="閉じる">閉じる</button></div><p class="dialog-note">JSONをコピーして保存できます。</p><pre id="configText"></pre><div class="form-actions dialog-actions"><button id="copyConfig" class="primary" type="button">JSONをコピー</button></div></dialog>
+  <input id="configFile" type="file" accept="application/json,.json" hidden>
+  <script type="module" src="./battle-card-studio.mjs"></script>
+</body>
+</html>

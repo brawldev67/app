@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="theme-color" content="#090d16">
+  <meta name="application-name" content="BrawlDev">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="BrawlDev">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="./icons/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="./icons/apple-touch-icon-152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="./icons/apple-touch-icon-167.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="BrawlDev Asset Library — キャラクター、NPC、オブジェクト、サウンドを検索・プレビュー">
+  <title>Asset Library | BrawlDev</title>
+  <link rel="stylesheet" href="./asset-store.css">
+  <script src="./static-config.js"></script>
+  <script src="./asset-importmap.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./live.html" aria-label="BrawlDevへ戻る">
+      <img class="brand-mark" src="./icons/brand-64.png" alt="" width="38" height="38">
+      <span class="brand-copy"><strong>BrawlDev</strong><small>LIVE VIEWER</small></span>
+    </a>
+    <nav class="topnav" aria-label="メインナビゲーション">
+      <a href="./live.html">Live Viewer</a>
+      <a href="./battle-card-studio.html">Battle Card Studio</a>
+      <a class="current" href="./asset-store.html" aria-current="page">Asset Library</a>
+    </nav>
+    <div class="topbar-end"><span class="topbar-status"><i></i> LIBRARY</span></div>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-intro">
+      <div class="intro-main">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ASSET MANAGEMENT / 01</div>
+        <h1>Asset Library</h1>
+        <p>ゲームアセットを検索し、3Dモデルやサウンドをその場で確認できます。</p>
+      </div>
+      <div class="intro-meta">
+        <span class="meta-label">ASSET VERSION</span>
+        <strong id="asset-version">LOADING</strong>
+      </div>
+    </section>
+
+    <section class="overview-strip" aria-label="アセット概要">
+      <div class="overview-item"><span>CATALOG ITEMS</span><strong id="catalog-total">—</strong></div>
+      <div class="overview-item"><span>VISIBLE ITEMS</span><strong id="visible-count">—</strong></div>
+      <div class="overview-item"><span>ACTIVE CATEGORY</span><strong id="active-category">CHARACTERS</strong></div>
+      <div class="overview-note"><span class="status-mark"></span><span id="library-status">カタログを準備しています…</span></div>
+    </section>
+
+    <div class="workspace">
+      <section class="library-panel" aria-label="アセット一覧">
+        <div class="library-topline">
+          <div><span class="section-kicker">BROWSE</span><h2>アセット一覧</h2></div>
+          <span class="result-count"><b id="visible-count-label">ALL</b> RESULTS</span>
+        </div>
+        <div class="library-controls">
+          <div class="tabs" role="tablist" aria-label="アセットカテゴリ">
+            <button class="tab active" data-tab="characters" role="tab" aria-selected="true">キャラクター <small id="count-characters">—</small></button>
+            <button class="tab" data-tab="npcs" role="tab" aria-selected="false">NPC <small id="count-npcs">—</small></button>
+            <button class="tab" data-tab="objects" role="tab" aria-selected="false">オブジェクト <small id="count-objects">—</small></button>
+            <button class="tab" data-tab="sounds" role="tab" aria-selected="false">サウンド <small id="count-sounds">—</small></button>
+          </div>
+          <label class="search-box" for="asset-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.3 4.3"/></svg>
+            <input id="asset-search" type="search" placeholder="名前・ID・ファイル名で検索" autocomplete="off" spellcheck="false">
+            <kbd>/</kbd>
+          </label>
+        </div>
+        <div id="asset-grid" class="asset-grid"><div class="empty-state">アセットカタログを読み込んでいます…</div></div>
+      </section>
+
+      <aside class="preview-panel" aria-label="アセットプレビュー">
+        <div class="preview-panel-head">
+          <div><span class="section-kicker">INSPECTOR</span><h2>プレビュー</h2></div>
+          <span id="preview-kind" class="kind-tag">NO SELECTION</span>
+        </div>
+        <div class="preview-stage" id="preview-stage">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <canvas id="model-canvas" aria-label="3Dモデルプレビュー"></canvas>
+          <div id="preview-placeholder" class="preview-placeholder">
+            <span class="placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 8.2 4.6v9.2L12 21.2l-8.2-4.6V7.4L12 2.8Z"/><path d="m3.8 7.5 8.2 4.7 8.2-4.7M12 12.2v9"/></svg></span>
+            <strong>アセットを選択してください</strong>
+            <span>モデルはドラッグで回転、スクロールでズームできます。</span>
+          </div>
+          <div class="preview-overlay-label">3D VIEWPORT</div>
+        </div>
+        <div class="preview-actions">
+          <button id="reset-view" class="utility-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7v5h5M20 17v-5h-5"/><path d="M5.5 12a6.5 6.5 0 0 1 11-4.6L20 12M4 12l3.5 4.6A6.5 6.5 0 0 0 18.5 12"/></svg>表示をリセット</button>
+          <button id="copy-asset-id" class="utility-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg>IDをコピー</button>
+        </div>
+        <div class="preview-info" id="preview-info">
+          <div class="preview-title" id="selected-label">アセット未選択</div>
+          <div class="preview-description">一覧から項目を選択すると、詳細情報と再生コントロールがここに表示されます。</div>
+        </div>
+        <div class="preview-footer"><span class="footer-dot"></span><span>DRAG TO ROTATE</span><span class="footer-separator">/</span><span>SCROLL TO ZOOM</span></div>
+      </aside>
+    </div>
+
+    <footer class="page-footer">
+      <span id="source-note">一覧カタログはこのサイトに同梱されています。モデルとサウンドの実体は素材サーバーから取得します。</span>
+      <span>BRAWLDEV ASSET LIBRARY</span>
+    </footer>
+  </main>
+  <script type="module" src="./asset-store.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="theme-color" content="#090d16">
+  <meta name="application-name" content="BrawlDev">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="BrawlDev">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="./icons/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="./icons/apple-touch-icon-152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="./icons/apple-touch-icon-167.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrawlDev | ライブ観戦</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0b131f;color:#e8f3ff}*{box-sizing:border-box}body{margin:0 auto;padding:20px;max-width:1600px}h1{font-size:24px;margin:0 0 5px}p{font-size:13px;line-height:1.6;color:#a8bad1;margin:6px 0}header{display:flex;justify-content:space-between;gap:20px;align-items:center}.badge{border:1px solid #38678b;border-radius:20px;padding:5px 12px;font-size:12px;color:#91dcff}form,.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:16px 0}label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#b7c8dc}button,input,select{font:inherit;color:inherit;background:#192b40;border:1px solid #415d7b;border-radius:7px;padding:9px 12px}button{cursor:pointer}button:hover{background:#284967}button:disabled{opacity:.5;cursor:default}#start{background:#207fc0;border-color:#4bb4ff;font-weight:700}#tag{width:220px;text-transform:uppercase}#status{min-height:24px;color:#99e8bf}#status.error{color:#ffacac}#status.warn{color:#f4cf81}.surface{position:relative;width:100%;height:clamp(440px,72vh,850px);background:#121e29;border:1px solid #2b4058;border-radius:12px;overflow:hidden;touch-action:none;outline:none}.surface:focus-visible{outline:2px solid #69caff}.surface canvas{display:block;width:100%;height:100%;cursor:grab}.surface.dragging canvas{cursor:grabbing}#empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#a8bad1;pointer-events:none;padding:24px}#empty[hidden],[hidden]{display:none!important}.viewport-controls{position:absolute;left:12px;bottom:52px;display:flex;gap:5px;align-items:center;z-index:5}.viewport-controls button,.spectating-controls button{background:#101a2ae8;font-size:12px}.viewport-controls output,.viewport-controls #camera-zoom{font-size:12px;min-width:46px;text-align:center;background:#101a2ae8;padding:7px;border-radius:5px}.viewport-controls #camera-zoom{border:1px solid transparent;line-height:1.2}.viewport-controls #camera-zoom:hover{border-color:rgba(255,255,255,.25)}.viewport-controls #camera-zoom-edit{width:66px;min-width:66px;padding:6px 4px;text-align:center;font-size:12px}.spectating-controls{position:absolute;right:12px;bottom:52px;display:flex;gap:5px;z-index:5}.spectating-controls #spectating-name{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.surface-playback{position:absolute;bottom:12px;left:12px;right:12px;display:flex;align-items:center;gap:12px;z-index:5;background:#101a2ae8;padding:6px 10px;border-radius:6px}.surface-playback input{flex:1;min-width:20px;padding:0}.surface-playback output{font-size:12px;font-variant-numeric:tabular-nums;min-width:80px;text-align:right}#live-edge[aria-pressed=true]{color:#95f0ba;border-color:#4e9b6c}#scene-title{font-size:14px;color:#d2e4f6}.surface:fullscreen,.surface.fullscreen-fallback{width:100vw;height:100dvh;max-height:none;border:0;border-radius:0;background:#0b131f}.fullscreen-fallback{position:fixed;inset:0;z-index:10000}.battle-fullscreen{overflow:hidden}details{margin-top:12px;font-size:12px;color:#8ea6bf}pre{white-space:pre-wrap;max-height:260px;overflow:auto}.navigation-hint{font-size:12px}#result{border-left:3px solid #67b9e9;padding:8px 12px;background:#13283a}.partial{color:#f4cf81;font-size:12px;min-height:18px}.live-only #live-edge,.live-only #surface-play,.live-only .surface-playback{display:none!important}.live-only .viewport-controls,.live-only .spectating-controls{bottom:12px}@media(max-width:650px){.live-only .spectating-controls{bottom:50px}body{padding:12px}.surface{height:68vh;min-height:420px}header{align-items:start}h1{font-size:20px}#page-description{display:none}form,.controls{margin:8px 0;gap:8px}#status{margin:2px 0;min-height:20px;font-size:12px}.viewport-controls{left:6px;bottom:50px;gap:3px}.viewport-controls button{padding:6px}.spectating-controls{right:6px;bottom:90px}.spectating-controls #spectating-name{max-width:170px}.surface-playback{left:6px;right:6px;gap:6px}.badge{white-space:nowrap}.navigation-hint{font-size:11px}}
+  </style>
+  <style>
+    .battle-top-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+    .spectating-controls .source-spectating-button{background:none;border:0;border-radius:0;padding:0;max-width:none;box-shadow:none;overflow:visible;transition:transform .18s cubic-bezier(.34,1.8,.64,1)}
+    .spectating-controls #spectating-name.source-spectating-button{max-width:none}
+    .source-spectating-button canvas{cursor:pointer}.source-spectating-button.pressed{transform:scale(.9)}
+    .spectating-controls:has(.source-spectating-button) #spectating-previous,.spectating-controls:has(.source-spectating-button) #spectating-next{display:none}
+  </style>
+  <!-- battle-controls.mjs moves the zoom/fullscreen group next to "バトルスタッツ" outside fullscreen. -->
+  <style>
+    .controls .viewport-controls.page-controls{position:static;z-index:auto;flex-wrap:wrap}
+    body:has(#camera-tools[hidden]) .viewport-controls.page-controls{display:none!important}
+    html:has(body.battle-fullscreen){overflow:hidden;overscroll-behavior:none;height:100%}
+    body.battle-fullscreen{overscroll-behavior:none;touch-action:none}
+    /* Fullscreen shows only the battle: no zoom/fit/fullscreen buttons (user report 2026-11-23).
+       Esc, the browser's own fullscreen controls or back (fallback) leave it. */
+    .surface.battle-fullscreen-active .viewport-controls{display:none!important}
+    /* Touch devices (iPad/iPhone in-page fullscreen, Home Screen app, Android) close fullscreen with a ×
+       at the bottom left, where the game's replay "終了" sits; same look as the box simulator's ×
+       (user request 2026-11-28). battle-controls.mjs shows it. */
+    .surface .fullscreen-close{position:absolute;z-index:20;left:max(12px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));
+      width:clamp(36px,7vh,56px);height:clamp(36px,7vh,56px);padding:0;border:0;border-radius:0;background:transparent;color:#fff;
+      font:clamp(30px,5.5vh,44px)/1 system-ui;text-shadow:0 1px 3px rgba(0,0,0,.6);box-shadow:none;cursor:pointer}
+    .surface .fullscreen-close:hover,.surface .fullscreen-close:active{background:transparent;box-shadow:none}
+    .surface .fullscreen-close[hidden]{display:none}
+    /* The battle view keeps the game's 16:9 at every width instead of growing tall on phones and
+       tablets in portrait (user report 2026-11-23). It is never taller than the window. */
+    html:not(.embed) .surface:not(.fullscreen-fallback):not(:fullscreen){aspect-ratio:16/9;height:auto!important;min-height:0;
+      width:min(100%,calc((100dvh - 16px) * 16 / 9));margin-inline:auto}
+  </style>
+  <style>.battle-pins-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}</style>
+  <style>.surface.session-loading>:not(#empty):not(.viewer-loading):not(.rounds-screen){display:none!important}</style>
+  <!-- Embedded (live.html?embed=1): only the 3D view, filling the frame the host page sizes.
+       &controls=0 also hides the in-view playback/zoom/follow controls (the host drives them by postMessage). -->
+  <style>
+    html.embed,html.embed body{margin:0;padding:0;max-width:none;height:100%;overflow:hidden;background:#0b131f}
+    html.embed body>header,html.embed #spectate-form,html.embed #status,html.embed body>.controls,html.embed #partial,
+    html.embed .navigation-hint,html.embed #result,html.embed #diagnostic-details{display:none!important}
+    html.embed .surface{width:100%;height:100%!important;min-height:0!important;margin:0;border:0;border-radius:0}
+    html.embed-no-controls .viewport-controls,html.embed-no-controls .spectating-controls,html.embed-no-controls .surface-playback,
+    html.embed-no-controls #surface-play{display:none!important}
+    /* &controls=host (tournament match page, 2026-12-02): pause, zoom, fit and fullscreen are the host page's buttons
+       outside the frame (postMessage zoomIn/zoomOut/fit/play/pause). The game's own HUD (replay bar, follow name) stays. */
+    html.embed-host-controls .viewport-controls,html.embed-host-controls .surface-playback,html.embed-host-controls #surface-play,
+    html.embed-host-controls .fullscreen-close{display:none!important}
+    /* Embedded: the game's loading screen (viewer-loading.mjs) instead of the #empty text. */
+    html.embed #empty{visibility:hidden}
+    .viewer-loading{position:absolute;inset:0;z-index:30;background:#000;pointer-events:none}
+    .viewer-loading[hidden]{display:none}
+    .viewer-loading canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .6s linear}
+    .viewer-loading canvas.ready{opacity:1}
+    @font-face{font-family:BSInfoLoadingLilita;src:url('./health-ui/LilitaOne-Regular.ttf') format('truetype')}
+    .viewer-loading-note{position:absolute;left:8%;right:8%;bottom:27%;margin:0;text-align:center;color:#fff;
+      font:clamp(13px,3.2vmin,24px)/1.35 BSInfoLoadingLilita,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-weight:700;
+      -webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 2px 0 #000}
+    .viewer-loading-note:empty{display:none}
+  </style>
+  <script>{const p=new URLSearchParams(location.search);if(p.get('embed')==='1'){document.documentElement.classList.add('embed');
+    if(p.get('controls')==='0')document.documentElement.classList.add('embed-no-controls');
+    if(p.get('controls')==='host')document.documentElement.classList.add('embed-host-controls');}}</script>
+  <!-- Phones: the 3D view starts right under the compact controls and ends at the screen bottom
+       (live-page.mjs sets --surface-top). Select captions are hidden: each select's value names it.
+       Saved playback drops the second "先頭から再生" (the form button and the surface ⏮ restart too)
+       and the map name (shown in the match select), so its controls take one row less. -->
+  <style>@media(max-width:650px){
+    @supports(height:100dvh){.surface{height:max(420px,calc(100dvh - var(--surface-top,214px) - 22px))}}
+    form label:has(>select),.controls label:has(>select){font-size:0;gap:0}
+    form select,.controls select{font-size:12px}
+    form,.controls{gap:6px}form button,.controls button{font-size:14px;padding:9px 8px}#camera{max-width:104px}
+    #saved-label{flex:1 1 180px;min-width:0}#saved-match{width:100%;min-width:0}
+    html:not(.live-only) #live-edge,html:not(.live-only) #scene-title{display:none}
+  }</style>
+  <script type="importmap">{"imports":{"three":"/assets/vendor/three/build/three.module.js"}}</script>
+  <link rel="modulepreload" href="./battle-renderer.mjs">
+  <link rel="modulepreload" href="./battle-live-renderer.mjs">
+  <link rel="modulepreload" href="./battle-live-hud.mjs">
+  <link rel="modulepreload" href="./battle-live-pins.mjs">
+  <!-- UI v2 (2026-12-07): full-window battle view + Config drawer. Overrides the older rules above. -->
+  <style id="ui-v2">
+    html:not(.embed){--ink:#0b0d1f;--ink-2:#15123a;--line:rgba(255,255,255,.12);--text:#eef2ff;--muted:#a9b2d6;--gold:#ffd13b;--gold-2:#ff9d1f;--cyan:#62d6ff;
+      --display:BSInfoLoadingLilita,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;background:#000}
+    html:not(.embed) body{position:fixed;inset:0;margin:0;padding:0;max-width:none;overflow:hidden;background:#000;display:grid;place-items:center;color:var(--text)}
+
+    /* the game view: the largest 16:9 that fits, centered, no frame */
+    html:not(.embed) .surface:not(.fullscreen-fallback):not(:fullscreen){width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9));
+      height:auto!important;aspect-ratio:16/9;min-height:0;margin:0;border:0;border-radius:0;
+      background:radial-gradient(120% 90% at 50% 0%,#1c2b58 0%,#0b0f20 70%)}
+    #empty{font:clamp(15px,2.6vmin,24px)/1.5 var(--display);letter-spacing:.02em;color:#c9d2f5;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+
+    /* Config button */
+    #config-fab{position:fixed;z-index:9100;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));
+      display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 12px;border-radius:999px;border:1px solid var(--line);
+      background:rgba(14,12,38,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--text);
+      font:15px/1 var(--display);letter-spacing:.03em;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:opacity .3s,transform .2s,background .2s}
+    #config-fab:hover{background:rgba(40,34,92,.75)}#config-fab:active{transform:scale(.95)}
+    #config-fab:focus-visible,#config-panel :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+    body.config-open #config-fab{opacity:0;pointer-events:none}
+    body.idle #config-fab:not(:focus-visible){opacity:0;pointer-events:none}
+
+    /* drawer */
+    #config-scrim{position:fixed;inset:0;z-index:9150;background:rgba(4,5,16,.5);opacity:0;pointer-events:none;transition:opacity .28s}
+    body.config-open #config-scrim{opacity:1;pointer-events:auto}
+    #config-panel{position:fixed;z-index:9200;top:0;right:0;bottom:0;width:min(410px,100vw);display:flex;flex-direction:column;gap:16px;
+      padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) 20px;overflow:auto;overscroll-behavior:contain;
+      background:linear-gradient(180deg,rgba(32,26,82,.9),rgba(11,13,31,.94) 60%);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);
+      border-left:1px solid var(--line);box-shadow:-30px 0 70px rgba(0,0,0,.5);transform:translateX(104%);visibility:hidden;
+      transition:transform .34s cubic-bezier(.2,.85,.25,1),visibility 0s .34s;outline:none}
+    body.config-open #config-panel{transform:none;visibility:visible;transition:transform .34s cubic-bezier(.2,.85,.25,1)}
+    #config-panel header{display:flex;align-items:flex-start;gap:10px;justify-content:flex-start}
+    #card-studio-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 13px;border:1px solid rgba(255,209,59,.38);border-radius:12px;background:linear-gradient(110deg,rgba(255,209,59,.15),rgba(98,214,255,.08));color:#ffe18c;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.02em}
+    #card-studio-link:hover{background:linear-gradient(110deg,rgba(255,209,59,.24),rgba(98,214,255,.14))}
+    #asset-store-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 13px;border:1px solid rgba(98,214,255,.35);border-radius:12px;background:linear-gradient(110deg,rgba(98,214,255,.12),rgba(120,142,255,.08));color:#bdefff;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.02em}
+    #asset-store-link:hover{background:linear-gradient(110deg,rgba(98,214,255,.2),rgba(120,142,255,.14))}
+    .performance-settings{display:grid;gap:8px;padding:13px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(135deg,rgba(98,214,255,.08),rgba(255,255,255,.025))}
+    .performance-settings .section-heading{margin:0}.performance-settings .beta-tag{font-size:9px;color:#ffdb83;border:1px solid rgba(255,209,59,.35);border-radius:6px;padding:3px 6px;letter-spacing:.08em}
+    .performance-toggle{display:flex;align-items:center;gap:10px;color:var(--text)!important;font-size:13px!important}.performance-toggle input{width:19px!important;height:19px;accent-color:#6bd3ff;flex:none}
+    .performance-note{margin:0;font-size:11px;color:var(--muted);line-height:1.6}.performance-apply{width:100%;padding:9px 12px!important;border-color:rgba(98,214,255,.3)!important;color:#bdefff!important}
+    #config-panel header>div{flex:1;min-width:0}
+    #config-panel .config-brand-heading{display:flex;align-items:center;gap:11px}
+    #config-panel .config-brand-icon{width:48px;height:48px;flex:0 0 auto;object-fit:cover;border:1px solid rgba(120,190,255,.28);border-radius:13px;box-shadow:0 5px 18px rgba(0,0,0,.28)}
+    #config-panel .config-brand-copy{min-width:0}
+    #config-panel .config-brand-name{margin-bottom:4px;font-size:10px;font-weight:850;letter-spacing:.2em;color:#75d8ff}
+    #config-panel h1{margin:0;font:28px/1.1 var(--display);letter-spacing:.02em;color:#fff}
+    #config-panel header p{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+    #config-panel .badge{border-color:rgba(255,209,59,.45);color:var(--gold);background:rgba(255,209,59,.08);font-size:11px;white-space:nowrap}
+    #config-close{width:36px;height:36px;padding:0;border-radius:12px;font-size:22px;line-height:1;background:rgba(255,255,255,.07);border-color:var(--line)}
+
+    #config-panel form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;align-items:end}
+    #config-panel form>label,#config-panel form>#saved-label{grid-column:1/-1}
+    #config-panel form>button#refresh-saved{grid-column:1/-1}
+    #config-panel .controls{display:flex;flex-wrap:wrap;gap:10px;margin:0;align-items:end;padding-top:14px;border-top:1px solid var(--line)}
+    #config-panel .controls>label{flex:1 1 100%}
+    #config-panel label,#config-panel form label:has(>select),#config-panel .controls label:has(>select){font-size:12px!important;gap:6px!important;color:var(--muted)}
+    #config-panel input,#config-panel select{width:100%;max-width:none!important;min-width:0;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--text);font-size:14px}
+    #config-panel select option{background:#17143f;color:#fff}
+    #config-panel input:focus,#config-panel select:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px rgba(98,214,255,.18)}
+    #config-panel #tag{text-transform:uppercase;letter-spacing:.06em}
+    #config-panel button{border-radius:12px;padding:11px 14px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--text);font-size:14px;transition:background .15s,transform .1s}
+    #config-panel button:hover:not(:disabled){background:rgba(255,255,255,.16)}#config-panel button:active:not(:disabled){transform:scale(.97)}
+    #config-panel #start{background:linear-gradient(180deg,var(--gold),var(--gold-2));border-color:rgba(255,255,255,.35);color:#2a1700;font:17px/1 var(--display);letter-spacing:.03em;
+      padding:13px 14px;box-shadow:0 8px 22px rgba(255,157,31,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+    #config-panel #start:hover:not(:disabled){background:linear-gradient(180deg,#ffe066,#ffa83a)}
+    #config-panel #stop{font:15px/1 var(--display);letter-spacing:.03em}
+    #config-panel #stop:not(:disabled){border-color:rgba(255,120,120,.55);color:#ffb3b3}
+    #config-panel #live-edge[aria-pressed=true]{color:#95f0ba;border-color:rgba(78,155,108,.8);background:rgba(78,155,108,.12)}
+    #config-panel .viewport-controls.page-controls{display:flex}
+    #config-panel #status{margin:0;min-height:0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:12.5px;line-height:1.5}
+    #config-panel #status:empty,#config-panel #partial:empty{display:none}
+    #config-panel #partial,#config-panel .navigation-hint,#config-panel details{color:var(--muted)}
+    #config-panel .navigation-hint{margin:0;font-size:11.5px;line-height:1.6}
+    #config-panel #result{margin:0;border-left-color:var(--gold);background:rgba(255,209,59,.07);border-radius:0 10px 10px 0}
+    #config-panel details{margin:0}#config-panel summary{cursor:pointer;font-size:12px}
+    #config-panel pre{background:rgba(0,0,0,.35);border-radius:10px;padding:10px;font-size:11px}
+
+    /* in-view tools: quieter, and out of the way when idle */
+    .surface .viewport-controls button,.surface .spectating-controls button:not(.source-spectating-button){border-radius:10px;border:1px solid var(--line);
+      background:rgba(14,12,38,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--text)}
+    .surface .viewport-controls output{background:rgba(14,12,38,.6);border-radius:10px;border:1px solid var(--line)}
+    .surface .surface-playback{background:rgba(14,12,38,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px}
+    .viewport-controls,.surface-playback{transition:opacity .3s}
+    body.idle .viewport-controls,body.idle .surface-playback{opacity:0;pointer-events:none}
+
+    /* status as a short-lived pill instead of a permanent text line */
+    #toast{position:fixed;z-index:10050;left:50%;bottom:max(70px,calc(env(safe-area-inset-bottom) + 56px));transform:translate(-50%,8px);max-width:min(560px,90vw);
+      padding:9px 18px;border-radius:999px;background:rgba(14,12,38,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);
+      font:600 13px/1.45 system-ui,sans-serif;color:#e9f1ff;text-align:center;opacity:0;pointer-events:none;transition:opacity .28s,transform .28s}
+    #toast.show{opacity:1;transform:translate(-50%,0)}#toast.error{color:#ffb4b4;border-color:rgba(255,120,120,.4)}#toast.warn{color:#f6d489}
+    body.config-open #toast{opacity:0}
+
+    /* phones: bottom sheet */
+    @media(max-width:650px){
+      #config-fab span{display:none}#config-fab{width:40px;padding:0;justify-content:center}
+      #config-panel{top:auto;left:0;width:100vw;max-height:86dvh;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;transform:translateY(104%);
+        padding:16px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-shadow:0 -24px 60px rgba(0,0,0,.5)}
+      #config-panel::before{content:"";align-self:center;width:42px;height:4px;border-radius:4px;background:rgba(255,255,255,.22);margin:-6px 0 -4px;flex:none}
+      #config-panel h1{font-size:24px}
+    }
+    @media(prefers-reduced-motion:reduce){#config-panel,#config-scrim,#config-fab,#toast,.viewport-controls,.surface-playback{transition:none!important}}
+    html.embed #config-fab,html.embed #config-scrim,html.embed #config-panel,html.embed #toast{display:none!important}
+  </style>
+
+  <style id="ui-enhancements">
+    /* Console log window */
+    #console-fab{position:fixed;z-index:9300;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));width:42px;height:42px;display:grid;place-items:center;
+      padding:0;border:1px solid var(--line);border-radius:14px;background:rgba(14,12,38,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:background .2s,transform .15s}
+    #console-fab:hover{background:rgba(40,34,92,.82)}#console-fab:active{transform:scale(.94)}
+    #console-fab:focus-visible,#console-panel button:focus-visible,#console-panel select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+    #console-panel{position:fixed;z-index:9400;top:max(64px,calc(env(safe-area-inset-top) + 54px));left:max(12px,env(safe-area-inset-left));width:min(760px,calc(100vw - 24px));max-height:min(76dvh,760px);
+      display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid rgba(255,255,255,.16);border-radius:18px;
+      background:linear-gradient(160deg,rgba(19,20,49,.97),rgba(5,10,22,.97));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+      box-shadow:0 24px 70px rgba(0,0,0,.58);color:var(--text);overflow:hidden}
+    #console-panel[hidden]{display:none!important}
+    #console-panel .console-header{display:flex;align-items:center;gap:12px;justify-content:space-between;flex:none}
+    #console-panel .console-header>div{display:grid;gap:3px;min-width:0}
+    #console-title{font:18px/1.2 var(--display);color:#fff}
+    #console-feed-status{font-size:11px;color:var(--muted)}#console-feed-status[data-state="error"]{color:#ff9e9e}#console-feed-status[data-state="ok"]{color:#91e2b1}
+    #console-panel button,#console-panel select{font:12px/1.2 system-ui,sans-serif;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.07);color:var(--text)}
+    #console-close{width:34px;height:34px;padding:0;font-size:22px}
+    .console-toolbar,.console-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+    #console-counter{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+    #console-lines{flex:1;min-height:130px;max-height:55dvh;overflow:auto;overscroll-behavior:contain;padding:8px 10px;border:1px solid rgba(255,255,255,.09);border-radius:11px;background:rgba(0,0,0,.38);
+      font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;scrollbar-width:thin}
+    .console-line{display:grid;grid-template-columns:66px minmax(0,1fr);gap:8px;padding:2px 0;border-bottom:1px solid rgba(255,255,255,.035);overflow-wrap:anywhere;white-space:pre-wrap}
+    .console-line time{color:#7e8ba8;font-variant-numeric:tabular-nums}.console-line[data-level="error"]{color:#ff9f9f}.console-line[data-level="warn"]{color:#f4d18a}.console-line[data-level="info"]{color:#c6d5ea}
+    .console-empty{padding:22px 8px;text-align:center;color:var(--muted);font:12px/1.6 system-ui,sans-serif}
+    .console-footer{justify-content:flex-end}
+
+    /* Registered players */
+    #config-panel .player-entry{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:9px;align-items:end}
+    #config-panel .player-entry[hidden]{display:none!important}
+    #config-panel #player-entry #tag-label,#config-panel #player-entry #player-name-label{grid-column:auto;min-width:0}
+    #config-panel #register-player{grid-column:1/-1;width:100%;padding:10px 12px;border-color:rgba(98,214,255,.32);background:rgba(98,214,255,.09);color:#bdefff;font-weight:650}
+    #config-panel #register-player:hover{background:rgba(98,214,255,.16)}
+    .registered-players{display:grid;gap:8px;padding:13px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.035)}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .section-heading strong{font:15px/1.2 var(--display);color:#fff}
+    .section-heading>span{font-size:10px;color:var(--muted)}
+    #registered-player-empty{margin:0;font-size:11px;color:var(--muted);line-height:1.55}
+    .registered-player-list{display:grid;gap:7px}
+    .registered-player{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:9px 9px 9px 11px;border:1px solid rgba(255,255,255,.09);border-radius:11px;background:rgba(6,10,26,.4);min-width:0}
+    .registered-player-identity{display:grid;gap:2px;min-width:0}
+    .registered-player-identity strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#eef2ff}
+    .registered-player-identity small{font:10px ui-monospace,SFMono-Regular,Menlo,monospace;color:#8495b5}
+    .player-status{font-size:10px;font-weight:700;white-space:nowrap;border-radius:20px;padding:4px 7px;background:rgba(255,255,255,.07);color:#aab6cd}
+    .player-status[data-state="playing"]{color:#a5f1bc;background:rgba(69,190,112,.13)}
+    .player-status[data-state="waiting"]{color:#ffda8c;background:rgba(244,190,81,.12)}
+    .player-status[data-state="ended"]{color:#c1cbe0;background:rgba(155,168,194,.12)}
+    .player-status[data-state="unavailable"]{color:#ffaaaa;background:rgba(255,100,100,.12)}
+    .registered-player-actions{display:flex;align-items:center;gap:5px}
+    #config-panel .registered-player-actions button{padding:6px 8px;border-radius:8px;font-size:11px}
+    #config-panel .registered-player-actions .player-call{background:rgba(255,209,59,.13);border-color:rgba(255,209,59,.24);color:#ffe18c}
+    #config-panel .registered-player-actions .player-remove{width:29px;height:29px;padding:0;font-size:18px;color:#b6c0d3}
+    .player-status-note{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+
+    /* Connection status */
+    .connection-card{display:grid;gap:10px;padding:13px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(135deg,rgba(73,90,150,.12),rgba(255,255,255,.025))}
+    .connection-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .connection-item{display:grid;grid-template-columns:1fr auto;gap:5px 8px;align-items:center;min-width:0;padding:9px 10px;border:1px solid rgba(255,255,255,.075);border-radius:10px;background:rgba(5,9,25,.3)}
+    .connection-item>span{font-size:10px;color:var(--muted)}
+    .connection-item>strong{font-size:11px;color:#c7d5ef;text-align:right}
+    .connection-item>strong::before{content:"";display:inline-block;width:6px;height:6px;margin:0 6px 1px 0;border-radius:50%;background:#8290aa}
+    .connection-item>strong[data-state="ok"]::before,.connection-item>strong[data-state="live"]::before{background:#65d894;box-shadow:0 0 8px rgba(101,216,148,.45)}
+    .connection-item>strong[data-state="pending"]::before,.connection-item>strong[data-state="warn"]::before{background:#f0c66d}
+    .connection-item>strong[data-state="error"]::before{background:#ff7777;box-shadow:0 0 8px rgba(255,119,119,.4)}
+    .connection-item>strong[data-state="ok"],.connection-item>strong[data-state="live"]{color:#9be9b4}
+    .connection-item>strong[data-state="pending"],.connection-item>strong[data-state="warn"]{color:#ffdc8d}
+    .connection-item>strong[data-state="error"]{color:#ffaaaa}
+    .connection-item>strong[data-state="idle"]{color:#a9b5cb}
+    .connection-item .connection-sub{grid-column:1/-1;font-size:10px;color:#7788a7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #connection-updated{font-size:10px;font-variant-numeric:tabular-nums;color:var(--muted)}
+    .connection-lan{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:10px;border:1px solid rgba(98,214,255,.18);border-radius:10px;background:rgba(98,214,255,.045)}
+    .connection-lan>span{font-size:10px;color:var(--muted)}.connection-lan>strong{font-size:11px;color:#bdefff;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+    .connection-lan button{grid-column:1/-1;padding:7px 10px!important;font-size:11px!important}
+    #config-panel #diagnostic-details{padding-top:5px;border-top:1px solid var(--line)}
+
+    @media(max-width:650px){
+      #console-fab{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:40px;height:40px;border-radius:13px}
+      #console-panel{top:auto;left:0;bottom:0;width:100vw;max-height:82dvh;padding:14px 14px max(14px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;border-bottom:0}
+      #console-lines{max-height:56dvh;min-height:180px;font-size:10px}
+      .registered-player{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+      .player-status{grid-column:2;grid-row:1;justify-self:end}
+      .registered-player-actions{grid-column:1/-1;justify-content:flex-end}
+      .registered-player-actions button{min-height:34px}
+      #config-panel .player-entry{grid-template-columns:1fr;gap:8px}
+      #config-panel #player-entry #tag-label,#config-panel #player-entry #player-name-label{grid-column:1/-1}
+      #config-panel #register-player{grid-column:1/-1;min-height:42px}
+      .connection-grid{grid-template-columns:1fr 1fr;gap:6px}
+      .connection-item{padding:8px;grid-template-columns:1fr;gap:4px}
+      .connection-item>strong{text-align:left}
+      .connection-item .connection-sub{white-space:normal;overflow:visible}
+      .connection-lan{grid-template-columns:1fr;gap:5px}.connection-lan>strong{text-align:left}
+      #config-panel{max-height:90dvh;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+      #config-panel form{grid-template-columns:1fr 1fr;gap:9px}
+      #config-panel form>label,#config-panel form>#saved-label{grid-column:1/-1}
+      #config-panel #start,#config-panel #stop{min-height:44px}
+      #config-panel .controls button{min-height:40px}
+    }
+    @media(prefers-reduced-motion:reduce){#console-fab,#console-panel{transition:none!important}}
+    html.embed #console-fab,html.embed #console-panel{display:none!important}
+  </style>
+</head>
+<body>
+  <!-- UI v2: the 3D view fills the window; every control lives in the Config drawer (right / bottom sheet on phones).
+       All original element ids are kept, so live-page.mjs and battle-controls.mjs work unchanged. -->
+  <div id="surface" class="surface battle-surface" tabindex="0" aria-label="3D観戦画面">
+    <canvas id="models" aria-label="ライブ3D映像" hidden></canvas>
+    <div id="empty">右上の Config から観戦を始めましょう。</div>
+    <button id="fullscreen-close" class="fullscreen-close" type="button" hidden aria-label="全画面を終了" title="全画面を終了">×</button>
+    <div id="camera-tools" hidden>
+      <div class="viewport-controls" role="group" aria-label="カメラ操作">
+        <button id="surface-play" type="button" disabled>一時停止</button>
+        <button type="button" data-action="zoom-out" aria-label="縮小">−</button>
+        <button id="camera-zoom" type="button" title="クリックして表示倍率を指定" aria-label="表示倍率を直接指定">100%</button>
+        <input id="camera-zoom-edit" type="number" min="75" max="250" step="1" inputmode="numeric" aria-label="表示倍率パーセント" hidden>
+        <button type="button" data-action="zoom-in" aria-label="拡大">＋</button>
+        <button type="button" data-action="reset">全体</button>
+        <button type="button" data-action="fullscreen" aria-pressed="false">全画面</button>
+      </div>
+      <div class="spectating-controls" role="group" aria-label="観戦対象の切替">
+        <button id="spectating-previous" type="button" aria-label="前のプレイヤー">◀</button>
+        <button id="spectating-name" type="button">マップ全体</button>
+        <button id="spectating-next" type="button" aria-label="次のプレイヤー">▶</button>
+      </div>
+      <div class="surface-playback"><input id="surface-seek" type="range" min="0" max="0" value="0" step="1" disabled aria-label="保持している映像の再生位置"><output id="frame-time">待機中</output></div>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <button id="console-fab" type="button" aria-controls="console-panel" aria-expanded="false" aria-label="サーバーログを開く" title="サーバーログ">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="m7.5 9 3 2.5-3 2.5M12.5 14h4"/></svg>
+  </button>
+  <section id="console-panel" role="dialog" aria-modal="false" aria-labelledby="console-title" hidden>
+    <header class="console-header"><div><strong id="console-title">サーバーコンソール</strong><small id="console-feed-status" data-state="pending">ログを読み込んでいます…</small></div><button id="console-close" type="button" aria-label="閉じる">×</button></header>
+    <div class="console-toolbar"><span id="console-counter">0 件表示</span><select id="console-filter" aria-label="ログの種類"><option value="all">すべて</option><option value="error">エラー</option><option value="warn">警告</option><option value="info">情報</option></select></div>
+    <div id="console-lines" role="log" aria-live="off" aria-relevant="additions"></div>
+    <footer class="console-footer"><button id="console-copy" type="button">ログをコピー</button><button id="console-clear" type="button">表示をクリア</button></footer>
+  </section>
+  <button id="config-fab" type="button" aria-controls="config-panel" aria-expanded="false" aria-label="Config を開く">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+    <span>Config</span>
+  </button>
+  <div id="config-scrim"></div>
+  <aside id="config-panel" aria-label="Config" tabindex="-1" inert>
+    <header><div class="config-brand-heading"><img class="config-brand-icon" src="./icons/brand-64.png" alt="" width="48" height="48"><div class="config-brand-copy"><div class="config-brand-name">BRAWLDEV</div><h1 id="page-title">ライブ観戦</h1><p id="page-description">プレイヤータグを入力して、進行中の試合を3Dで観戦します。</p></div></div><span id="source-badge" class="badge">LIVE · 3D</span><button id="config-close" type="button" aria-label="閉じる" title="閉じる (Esc)">×</button></header>
+    <a id="card-studio-link" href="./battle-card-studio.html">バトルカードスタジオ <span>カード編集・アニメーション</span></a>
+    <a id="asset-store-link" href="./asset-store.html">アセットライブラリ <span>3Dモデル・サウンドをプレビュー</span></a>
+    <form id="spectate-form">
+        <label>再生元<select id="source-kind"><option value="tv">BrawlTV</option><option value="spectate">ライブ観戦</option><option value="saved">保存したマッチ</option><option value="replay">リプレイID（詳細）</option></select></label>
+        <label id="saved-label" hidden>保存したマッチ<select id="saved-match"><option value="">読み込み中…</option></select></label>
+        <label id="saved-round-label" hidden>ラウンド<select id="saved-round"></select></label>
+        <button id="refresh-saved" type="button" hidden>一覧を更新</button>
+        <div id="player-entry" class="player-entry">
+          <label id="tag-label">プレイヤータグ／ID<input id="tag" value="RYY92LU8C" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" required></label>
+          <label id="player-name-label">表示名（任意）<input id="player-name" autocomplete="nickname" maxlength="40" placeholder="例：メインアカウント"></label>
+          <button id="register-player" type="button">＋ プレイヤーを登録</button>
+        </div>
+        <label id="replay-label" hidden>リプレイID<input id="replay-id" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="256"></label>
+        <button id="start" type="submit">観戦を開始</button>
+        <button id="stop" type="button" disabled>停止</button>
+      </form>
+    <section id="registered-players" class="registered-players" aria-labelledby="registered-player-title">
+      <div class="section-heading"><strong id="registered-player-title">登録プレイヤー</strong><span>この端末に保存</span></div>
+      <p id="registered-player-empty">再生元を「ライブ観戦」にしてタグを登録。次回から「呼び出す」だけで観戦できます。</p>
+      <div id="registered-player-list" class="registered-player-list"></div>
+      <p class="player-status-note">試合中の表示は、このビューで受信したライブ試合データに基づきます。未確認はプレイしていないという意味ではありません。</p>
+    </section>
+    <section id="connection-card" class="connection-card" aria-label="接続状況">
+      <div class="section-heading"><strong>接続状況</strong><span id="connection-updated">確認中…</span></div>
+      <div class="connection-grid">
+        <div class="connection-item"><span>共有サーバー</span><strong id="connection-local-state" data-state="pending">確認中</strong><small class="connection-sub">共通URLの配信元</small></div>
+        <div class="connection-item"><span>ゲームデータAPI</span><strong id="connection-api-state" data-state="pending">確認中</strong><small class="connection-sub">上流API</small></div>
+        <div class="connection-item"><span>セッション</span><strong id="connection-session-state" data-state="idle">未接続</strong><small class="connection-sub">観戦セッション</small></div>
+        <div class="connection-item"><span>映像ストリーム</span><strong id="connection-stream-state" data-state="idle">待機</strong><small class="connection-sub">SSE / フレーム受信</small></div>
+        <div class="connection-lan"><span>全端末共通URL</span><strong id="connection-lan-url">取得中…</strong><button id="connection-copy-lan" type="button" disabled>URLをコピー</button></div>
+      </div>
+    </section>
+    <section class="performance-settings" aria-labelledby="performance-title">
+      <div class="section-heading"><strong id="performance-title">パフォーマンス</strong><span class="beta-tag">BETA</span></div>
+      <label class="performance-toggle"><input id="lightweight-mode" type="checkbox"> 軽量化を有効にする</label>
+      <p id="performance-note" class="performance-note">通常の描画設定で動作します。軽量化をONにすると、低負荷描画・30FPS制御・再生バッファ縮小を適用します。</p>
+      <button id="performance-apply" class="performance-apply" type="button" hidden>再読み込みして設定を適用</button>
+    </section>
+    <p id="status" role="status" aria-live="polite">観戦するプレイヤーが試合中に「観戦を開始」を押してください。</p>
+    <div class="controls">
+        <label>観戦対象<select id="camera" disabled><option value="overview">マップ全体</option></select></label>
+        <label hidden>視点<select id="view-side" disabled><option value="own">観戦側に固定</option></select></label>
+        <button id="live-edge" type="button" aria-pressed="true" disabled>ライブに追従</button>
+        <button id="sound" type="button" aria-pressed="false" disabled hidden>音声を有効にする</button>
+        <button id="show-result" type="button" hidden>バトルスタッツ</button>
+        <span id="scene-title"></span>
+      </div>
+    <p id="partial" class="partial"></p>
+      <p class="navigation-hint">ドラッグ・ホイール：移動 · Ctrl / ⌘＋ホイール：ズーム · プレイヤー名：追従対象を切替</p>
+      <p id="result" hidden></p>
+      <details id="diagnostic-details"><summary>詳細な診断データ</summary><pre id="diagnostics"></pre></details>
+  </aside>
+  <script type="module" src="./live-page.mjs"></script>
+  <script>
+  // UI v2: Config drawer, idle fade of the overlay tools, status toast. Does not touch the viewer's own logic.
+  (()=>{
+    const de=document.documentElement;if(de.classList.contains('embed'))return;
+    const $=id=>document.getElementById(id),body=document.body,panel=$('config-panel'),fab=$('config-fab');
+    const setOpen=open=>{
+      body.classList.toggle('config-open',open);panel.toggleAttribute('inert',!open);fab.setAttribute('aria-expanded',String(open));
+      if(open)panel.focus({preventScroll:true});else if(panel.contains(document.activeElement))fab.focus({preventScroll:true});
+      wake();
+    };
+    fab.addEventListener('click',()=>setOpen(true));
+    $('config-close').addEventListener('click',()=>setOpen(false));
+    $('config-scrim').addEventListener('click',()=>setOpen(false));
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&body.classList.contains('config-open')){event.preventDefault();setOpen(false);}});
+    // Starting (BrawlTV / live / saved / replay all submit this form) hides the drawer so the match is the only thing on screen.
+    $('spectate-form').addEventListener('submit',()=>setTimeout(()=>setOpen(false),200));
+
+    // Idle: tools fade after 3 s without pointer/touch/key activity.
+    let idleTimer=0;
+    function wake(){body.classList.remove('idle');clearTimeout(idleTimer);
+      idleTimer=setTimeout(()=>{if(!body.classList.contains('config-open'))body.classList.add('idle');},3200);}
+    for(const type of ['pointermove','pointerdown','touchstart','keydown','wheel'])addEventListener(type,wake,{passive:true,capture:true});
+
+    // Status line -> short toast (the full text stays in the drawer).
+    const toast=$('toast'),statusNode=$('status');let last='',hideTimer=0;
+    const showStatus=()=>{
+      const text=statusNode.textContent.trim(),kind=statusNode.className||'',key=kind+'|'+text;
+      if(!text||key===last)return;last=key;
+      toast.textContent=text;toast.className='show'+(kind?' '+kind:'');
+      clearTimeout(hideTimer);hideTimer=setTimeout(()=>toast.classList.remove('show'),kind?8000:3800);
+    };
+    new MutationObserver(showStatus).observe(statusNode,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});
+
+    // Open at first visit; stay closed when the URL already names a session / BrawlTV.
+    const query=new URLSearchParams(location.search);
+    setOpen(!(query.has('session')||query.get('brawltv')==='1'));
+  })();
+  </script>
+</body>
+</html>

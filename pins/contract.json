@@ -1,0 +1,47 @@
+{
+  "nativeVersion": "70.757",
+  "librarySha256": "341f52e5b6b3ef7647a527477c56403e356469bbb167c9198355c92a740affaf",
+  "runtimeFile": "runtime/scene-battle-pins.mjs",
+  "cuePlanFile": "cue-plan.json",
+  "spriteManifestFile": "effects/sprite-manifest.json",
+  "sourcePinCount": 10,
+  "commandCount": 13,
+  "sourceCurrentApkEqual": true,
+  "wire": {
+    "nativePinWireState": "Requires actual presence/tag15e/tag15f/tag163 and prior state. A false160 resets native player21c/220 to-1. Slots30/31 write flag280 and preserve prior command; flag280 is not renamed to a mute preference.",
+    "source": "Already retained frame.players[].raw.reads tags160/161/162. No decoder changes."
+  },
+  "runtime": {
+    "nativePinBubbleStep": "Step per-player bubble state with actual native player slot/tick/fieldA8, explicit successful/failed/null anchor, currentTick, deltaSeconds, clip counts/periods, suppressed flag and layoutMode.",
+    "retention": "Negative player eventTick does not clear controller last command. Do not hide the pin when20-tick wire presence disappears.",
+    "duration": "max(clientGlobals visibleSeconds*20, truncate(float32(framePeriod*20)*frameCount)); current4seconds/all10 source clips yield80ticks.",
+    "reset": "On hidden->visible, update per-pin action first then queue cc149c(0,1,1). Current action first update resets SC and plays frame0 throughlast once (loop=false); source root/nested timeline uses SC clock, not command repetition.",
+    "size": "Native parent bubble scale0.85, layoutMode3=1.19 andscreenOffset[40,-60]. Expiry progress decreases bydelta*-7.692308 then square*scale; no extra clamp.",
+    "sourceSound": "All10 selected source SoundEffect values are empty; cc149c sound branch therefore emits none for these pins."
+  },
+  "placement": {
+    "nativeAnchor": "875b94 succeeds with an existing CharacterView588 badge, Hero predicate, playerIndex!=-1. XYZ are actor native integer position; offsetX=.35*nativeBadgeWidth; offsetY=badgeLocalY+8.",
+    "screenProjection": "c44a54 current UI world-to-screen projection plus explicit badge offset. Use existing native UI root transform once; scale0.85 is in source SC local units, not tiles.",
+    "noActor": "Last successful anchor may remain only when native playerA8=false, lastAnchorTick>=0 and requestTick-lastAnchorTick<21. Native helper retains this exact branch.",
+    "boundary": "Original badge width/localY and native UI screen projection must come from HUD integration or be explicit reference inputs; wire actor position alone does not prove them."
+  },
+  "sourceComposition": {
+    "bubbleSpriteKey": "sc/ui.sc#emote_bubble",
+    "hiddenSourceChild": "emote_ph",
+    "pinPlacementMatrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      24.0,
+      -46.0
+    ],
+    "instructions": "Native c53e1c copies emote_ph x/y andscale to actual pin root, adds it under bubble, then hides original placeholder. Draw bubble source while excluding emote_ph; draw selected pin with this original child placement under bubble scale.",
+    "clockBoundary": "Current source fps/frame arrays and one-shot reset command proven. Original parent Stage cadence and nested display-object reset phase remain explicit reference clock; do not loop the root."
+  },
+  "limits": [
+    "Scope is the13 exact commands in this Ball recording, not all pin slots/modes. Extra mode pins and arbitrary configuration overrides are unimplemented.",
+    "SC graph/atlas data are exact current-APK-equal source. No new GPU visual integration is claimed here; renderer/root owns the UI adapter.",
+    "Original source/decoded/main FX banks remain unchanged."
+  ]
+}

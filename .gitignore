@@ -1,0 +1,16 @@
+# Runtime cache and local state
+.cache/
+logs/
+*.log
+
+# Local environment / credentials
+.env
+.env.*
+!.env.example
+
+# Node / OS / editor files
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

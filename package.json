@@ -1,0 +1,15 @@
+{
+  "name": "bsinfo-live-viewer",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BrawlDev — Brawl Stars live viewer and asset tools",
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check battle-card-studio.mjs && node --check asset-store.mjs && node --check asset-runtime.mjs && node --check battle-intro-ui.mjs && node --check battle-sc-sprites.mjs && node --check battle-card-content.mjs && node --check battle-sc-batch.mjs && node --check battle-live-intro-audio.mjs",
+    "build:catalog": "node tools/build-static-catalog.mjs"
+  }
+}

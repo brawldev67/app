@@ -1,0 +1,38 @@
+{
+  "id": "./live.html",
+  "name": "BrawlDev",
+  "short_name": "BrawlDev",
+  "description": "BrawlDev — ライブ観戦、バトルカード編集、ゲームアセットライブラリ",
+  "lang": "ja",
+  "start_url": "./live.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/app-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "games",
+    "entertainment",
+    "utilities"
+  ]
+}
